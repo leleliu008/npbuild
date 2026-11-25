@@ -1,0 +1,85 @@
+name: ndk-pkg
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches: [ master, dev ]
+  pull_request:
+    branches: [ master, dev ]
+
+jobs:
+
+  ubuntu:
+
+    strategy:
+
+      fail-fast: false
+
+      matrix:
+        tag: ['22.04', '24.04', '26.04']
+        pkg: [libcss, libsass, libpaper, libqalculate, gindent, rav1e, lynx]
+
+    runs-on: ubuntu-latest
+
+    container: ubuntu:${{ matrix.tag }}
+
+    steps:
+      - run: apt -y update
+      - run: apt -y install curl
+
+      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ndk-pkg/master/ndk-pkg
+      - run: chmod +x ndk-pkg
+
+      - run: ./ndk-pkg about
+      - run: ./ndk-pkg setup
+      - run: ./ndk-pkg sysinfo
+      - run: ./ndk-pkg update
+      - run: ./ndk-pkg install ${{ matrix.pkg }}
+
+
+  alpine:
+
+    strategy:
+
+      fail-fast: false
+
+      matrix:
+        pkg: [libcss, libsass, libpaper, libqalculate, gindent, rav1e, lynx]
+
+    runs-on: ubuntu-latest
+
+    container: alpine
+
+    steps:
+      - run: wget https://raw.githubusercontent.com/leleliu008/ndk-pkg/master/ndk-pkg
+      - run: chmod +x ndk-pkg
+
+      - run: ./ndk-pkg about
+      - run: ./ndk-pkg setup
+      - run: ./ndk-pkg sysinfo
+      - run: ./ndk-pkg update
+      - run: ./ndk-pkg install ${{ matrix.pkg }}
+
+
+  macos:
+
+    strategy:
+
+      fail-fast: false
+
+      matrix:
+        runner: [15, 26]
+        pkg: [libcss, libsass, libpaper, libqalculate, gindent, rav1e, lynx]
+
+    runs-on: macos-${{ matrix.runner }}
+
+    steps:
+      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ndk-pkg/master/ndk-pkg
+      - run: chmod +x ndk-pkg
+
+      - run: ./ndk-pkg about
+      - run: ./ndk-pkg setup
+      - run: ./ndk-pkg sysinfo
+      - run: ./ndk-pkg update
+      - run: ./ndk-pkg install ${{ matrix.pkg }}
