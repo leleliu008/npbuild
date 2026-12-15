@@ -286,8 +286,8 @@ package_info_help2man() {
 }
 
 package_info_libexpat() {
-    PACKAGE_SRC_URL='https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.xz'
-    PACKAGE_SRC_SHA='c624ba2998fc65df1163a49641ff3f9ab73138b11641d92c86bee0fb01b1bc7f'
+    PACKAGE_SRC_URL='https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz'
+    PACKAGE_SRC_SHA='61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa'
     PACKAGE_INSTALL='configure --disable-dependency-tracking --enable-static --enable-shared --without-xmlwf --without-tests --without-examples --without-docbook'
 }
 
