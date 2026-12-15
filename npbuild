@@ -300,8 +300,8 @@ package_info_intltool() {
 }
 
 package_info_perl_XML_Parser() {
-    PACKAGE_SRC_URL='https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.59.tar.gz'
-    PACKAGE_SRC_SHA='a358fd7c49f5e27717a644a9102bd21dc7fc25a415983279c59b1580e2b62a58'
+    PACKAGE_SRC_URL='https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.61.tar.gz'
+    PACKAGE_SRC_SHA='d9ff14ec95b1437c28e98767a5999d294f5e37f07447b72c0932d30ab1e74311'
     PACKAGE_DEP_AUX='perl'
     PACKAGE_DEP_PKG='libexpat'
     PACKAGE_DOPATCH='
